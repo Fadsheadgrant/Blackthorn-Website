@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Explore Norfolk | Insider Local Guide | Blackthorn Lodge, Holt</title>
-  <meta name="description" content="Explore Norfolk from Blackthorn Lodge in Holt: insider recommendations curated by a brother and sister raised in Norfolk, covering Spout Hills, Georgian Holt, Cley, Blakeney, Holkham, and country pubs.">
+  <meta name="description" content="Explore Norfolk from Blackthorn Lodge in Holt: insider recommendations curated by a brother and sister raised in Norfolk, covering Spout Hills, Georgian Holt, Cley, Blakeney, Holkham, seal tours, crabbing, and country pubs.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
           <li><a class="site-nav__link" href="gallery.html">Gallery</a></li>
           <li><a class="site-nav__link" href="explore.html" aria-current="page">Explore Norfolk</a></li>
           <li><a class="site-nav__link" href="reviews.html">Guest Reviews</a></li>
-          <li><a class="site-nav__link" href="faq.html">FAQ</a></li>
+          <li><a class="site-nav__link" href="faq.html">FAQs &amp; Contact Us</a></li>
         </ul>
       </nav>
 
@@ -65,7 +65,7 @@
         <li><a class="mobile-nav__link" href="gallery.html">Gallery</a></li>
         <li><a class="mobile-nav__link" href="explore.html" aria-current="page">Explore Norfolk</a></li>
         <li><a class="mobile-nav__link" href="reviews.html">Guest Reviews</a></li>
-        <li><a class="mobile-nav__link" href="faq.html">FAQ</a></li>
+        <li><a class="mobile-nav__link" href="faq.html">FAQs &amp; Contact Us</a></li>
       </ul>
     </div>
     <div class="mobile-nav__footer">
@@ -75,20 +75,35 @@
     </div>
   </aside>
 
-  <main id="main-content">
-    <section class="page-header">
+  <main id="main-content" data-explore-page>
+    <section class="page-header page-header--map">
       <div class="container">
         <div class="page-header__inner">
           <span class="eyebrow">Local Insider Guide</span>
           <h1>Explore Norfolk</h1>
-          <p class="page-header__lead">From woodland walks right beside the lodge to salt marshes, wide sandy beaches, and memorable village dining—all within easy reach of Holt.</p>
+          <p class="page-header__lead">From woodland walks right beside the lodge to salt marshes, wide sandy beaches, memorable village dining, and classic coastal activities—all within easy reach of Holt.</p>
+        </div>
+
+        <div class="explore-toolbar">
           <nav class="jump-nav" aria-label="Explore Norfolk sections">
             <a class="jump-nav__link" href="#top-picks">Our Top Picks</a>
             <a class="jump-nav__link" href="#doorstep">On Your Doorstep</a>
             <a class="jump-nav__link" href="#coast">Beaches &amp; Coast</a>
             <a class="jump-nav__link" href="#attractions">Villages &amp; Dining</a>
+            <a class="jump-nav__link" href="#activities">Activities</a>
           </nav>
+
+          <label class="dog-filter">
+            <input class="dog-filter__input" type="checkbox" data-dog-filter>
+            <span class="dog-filter__box" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="dog-filter__label">Dog-Friendly</span>
+          </label>
         </div>
+        <p class="dog-filter-status" aria-live="polite" data-dog-filter-status hidden></p>
       </div>
     </section>
 
@@ -132,7 +147,7 @@
     </section>
 
     <!-- Section 1: On Your Doorstep -->
-    <section class="section" id="doorstep">
+    <section class="section" id="doorstep" data-explore-section>
       <div class="container">
         <div class="split split--center explore-banner">
           <div>
@@ -150,45 +165,109 @@
         </div>
 
         <div class="cards-grid cards-grid--2">
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="true">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">Adjacent · 1 min walk</span>
                 <span class="tag tag--dog">Dog-Friendly</span>
               </div>
-              <h3 class="card__title">Spout Hills</h3>
-              <p class="card__text">Fourteen acres of peaceful woodland paths and natural springs right next door for morning dog walks.</p>
+              <div class="card__content">
+                <h3 class="card__title">Spout Hills</h3>
+                <p class="card__text">Fourteen acres of peaceful woodland paths and natural springs right next door for morning dog walks.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Spout Hills, Holt" data-place-query="Spout Hills, Holt, Norfolk NR25 6ER" data-place-coords="52.9052,1.0875">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-spout-hills.jpg" alt="Sunlit woodland footpath and green meadow slopes at Spout Hills in Holt" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="false">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">5 min walk</span>
               </div>
-              <h3 class="card__title">Georgian Holt Town Centre</h3>
-              <p class="card__text">Handsome eighteenth-century flint and red-brick streets centred around Holt’s historic Market Place.</p>
+              <div class="card__content">
+                <h3 class="card__title">Georgian Holt Town Centre</h3>
+                <p class="card__text">Handsome eighteenth-century flint and red-brick streets centred around Holt’s historic Market Place.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Holt Market Place" data-place-query="Market Place, Holt, Norfolk NR25 6BE" data-place-coords="52.9016,1.0886">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-holt-town.jpg" alt="Georgian flint and red-brick streets in Holt town centre" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="false">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">5–7 min walk</span>
               </div>
-              <h3 class="card__title">Independent Shops &amp; Galleries</h3>
-              <p class="card__text">Explore Bakers &amp; Larners food hall, fine art galleries, antique yards, and independent bookshops.</p>
+              <div class="card__content">
+                <h3 class="card__title">Independent Shops &amp; Galleries</h3>
+                <p class="card__text">Explore Bakers &amp; Larners food hall, fine art galleries, antique yards, and independent bookshops.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Bakers & Larners of Holt" data-place-query="Bakers and Larners, 8 Market Place, Holt NR25 6BW" data-place-coords="52.9014,1.0879">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-holt-shops.jpg" alt="Hidden flint courtyard with independent bookshop and art gallery in Holt" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="true">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">5–8 min walk</span>
-                <span class="tag tag--dog">Dog-Friendly Spots</span>
+                <span class="tag tag--dog">Dog-Friendly</span>
               </div>
-              <h3 class="card__title">Cafés, Bakeries &amp; Pubs</h3>
-              <p class="card__text">Enjoy courtyard coffee, artisan sourdough bakeries, and welcoming coaching inns an easy walk from home.</p>
+              <div class="card__content">
+                <h3 class="card__title">Cafés, Bakeries &amp; Pubs</h3>
+                <p class="card__text">Enjoy courtyard coffee, artisan sourdough bakeries, and welcoming coaching inns an easy walk from home.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Holt High Street Cafés & Pubs" data-place-query="High Street, Holt, Norfolk NR25 6BN" data-place-coords="52.9012,1.0901">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-holt-cafes.jpg" alt="Cosy courtyard café table with artisan coffee and pastries outside a Norfolk flint inn" loading="lazy" decoding="async">
             </div>
           </article>
         </div>
@@ -196,7 +275,7 @@
     </section>
 
     <!-- Section 2: Beaches & Coastal Walks -->
-    <section class="section section--sage" id="coast">
+    <section class="section section--sage" id="coast" data-explore-section>
       <div class="container">
         <div class="split split--center explore-banner">
           <figure class="framed-media">
@@ -213,68 +292,164 @@
           </div>
         </div>
 
-        <div class="cards-grid cards-grid--3">
-          <article class="card">
-            <div class="card__body">
+        <div class="cards-grid cards-grid--2">
+          <article class="card card--explore" data-explore-card data-dog-friendly="false">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">10 min drive</span>
               </div>
-              <h3 class="card__title">Cley-next-the-Sea</h3>
-              <p class="card__text">Iconic windmill, flint lanes, shingle beach, and world-class birdwatching across the wildlife marshes.</p>
+              <div class="card__content">
+                <h3 class="card__title">Cley-next-the-Sea</h3>
+                <p class="card__text">Iconic windmill, flint lanes, shingle beach, and world-class birdwatching across the wildlife marshes.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Cley-next-the-Sea" data-place-query="Cley-next-the-Sea, Holt, Norfolk NR25 7RP" data-place-coords="52.9565,1.0445">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-cley.jpg" alt="Red-brick Cley Windmill rising above golden reedbeds and tidal marsh creek" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="false">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">12 min drive</span>
               </div>
-              <h3 class="card__title">Blakeney &amp; Blakeney Point</h3>
-              <p class="card__text">Stroll the tidal quay at high water or take a boat from nearby Morston to see grey seals.</p>
+              <div class="card__content">
+                <h3 class="card__title">Blakeney &amp; Blakeney Point</h3>
+                <p class="card__text">Stroll the tidal quay at high water or take a boat from nearby Morston to see grey seals.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Blakeney Quay" data-place-query="Blakeney Quay, Blakeney, Norfolk NR25 7NE" data-place-coords="52.9574,1.0169">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-blakeney.jpg" alt="Blakeney Quay and tidal salt marsh creek with moored wooden sailing boats" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="true">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">10 min drive</span>
                 <span class="tag tag--dog">Dog-Friendly</span>
               </div>
-              <h3 class="card__title">The Norfolk Coast Path</h3>
-              <p class="card__text">Level, sea-air stretches linking coastal marshes, harbour villages, and welcoming seaside pubs.</p>
+              <div class="card__content">
+                <h3 class="card__title">The Norfolk Coast Path</h3>
+                <p class="card__text">Level, sea-air stretches linking coastal marshes, harbour villages, and welcoming seaside pubs.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Norfolk Coast Path (Cley)" data-place-query="Norfolk Coast Path, Cley-next-the-Sea NR25 7SA" data-place-coords="52.9612,1.0501">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-coast-path.jpg" alt="The Norfolk Coast Path winding along a grassy embankment between salt marshes and sea" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="true">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">20 min drive</span>
                 <span class="tag tag--dog">Dog-Friendly</span>
               </div>
-              <h3 class="card__title">Wells-next-the-Sea</h3>
-              <p class="card__text">Traditional working harbour leading through fragrant pinewoods to wide sands and painted beach huts.</p>
+              <div class="card__content">
+                <h3 class="card__title">Wells-next-the-Sea</h3>
+                <p class="card__text">Traditional working harbour leading through fragrant pinewoods to wide sands and painted beach huts.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Wells-next-the-Sea Beach" data-place-query="Wells-next-the-Sea Beach, Norfolk NR23 1DR" data-place-coords="52.9718,0.8482">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/norfolk-coast.jpg" alt="Wide golden sands and coastal pinewoods along the North Norfolk coast near Wells-next-the-Sea" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="true">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">22 min drive</span>
                 <span class="tag tag--dog">Dog-Friendly</span>
               </div>
-              <h3 class="card__title">Holkham Beach</h3>
-              <p class="card__text">Vast golden sands backed by dunes and Corsican pines, with year-round space for dogs and walkers.</p>
+              <div class="card__content">
+                <h3 class="card__title">Holkham Beach</h3>
+                <p class="card__text">Vast golden sands backed by dunes and Corsican pines, with year-round space for dogs and walkers.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Holkham Beach" data-place-query="Holkham Beach, Lady Anne's Drive, Wells-next-the-Sea NR23 1RG" data-place-coords="52.9711,0.8115">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/norfolk-coast.jpg" alt="Wide golden sands and Corsican pinewoods at Holkham Beach in North Norfolk" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="true">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">12 min drive</span>
                 <span class="tag tag--dog">Dog-Friendly</span>
               </div>
-              <h3 class="card__title">Salthouse &amp; Weybourne</h3>
-              <p class="card__text">Peaceful shingle beaches, heathland cliff paths, and fresh seafood overlooking Salthouse marshes.</p>
+              <div class="card__content">
+                <h3 class="card__title">Salthouse &amp; Weybourne</h3>
+                <p class="card__text">Peaceful shingle beaches, heathland cliff paths, and fresh seafood overlooking Salthouse marshes.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Salthouse Beach" data-place-query="Salthouse, Holt, Norfolk NR25 7XH" data-place-coords="52.9539,1.0938">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/blakeney-harbour.jpg" alt="Peaceful coastal marshes and shoreline near Salthouse and Weybourne" loading="lazy" decoding="async">
             </div>
           </article>
         </div>
@@ -282,7 +457,7 @@
     </section>
 
     <!-- Section 3: Villages, Dining & Attractions -->
-    <section class="section" id="attractions">
+    <section class="section" id="attractions" data-explore-section>
       <div class="container">
         <div class="split split--center explore-banner">
           <div>
@@ -300,59 +475,232 @@
         </div>
 
         <div class="cards-grid cards-grid--2">
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="true">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">5 min drive</span>
-                <span class="tag tag--dog">Dogs Welcome</span>
+                <span class="tag tag--dog">Dog-Friendly</span>
               </div>
-              <h3 class="card__title">North Norfolk Railway</h3>
-              <p class="card__text">Ride heritage steam trains from Holt Station through coastal heathland to Weybourne and Sheringham.</p>
+              <div class="card__content">
+                <h3 class="card__title">North Norfolk Railway</h3>
+                <p class="card__text">Ride heritage steam trains from Holt Station through coastal heathland to Weybourne and Sheringham.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="North Norfolk Railway (Holt Station)" data-place-query="Holt Station, North Norfolk Railway, Holt NR25 6QR" data-place-coords="52.9056,1.1059">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-railway.jpg" alt="Heritage steam locomotive of the North Norfolk Railway near Holt" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="false">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">15 min drive</span>
               </div>
-              <h3 class="card__title">Blickling Estate (National Trust)</h3>
-              <p class="card__text">Grand Jacobean house framed by walled gardens, a tranquil lake, and ancient woodland walks.</p>
+              <div class="card__content">
+                <h3 class="card__title">Blickling Estate (National Trust)</h3>
+                <p class="card__text">Grand Jacobean house framed by walled gardens, a tranquil lake, and ancient woodland walks.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Blickling Estate" data-place-query="Blickling Estate, Blickling, Norwich NR11 6NF" data-place-coords="52.8112,1.2314">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-blickling.jpg" alt="Grand Jacobean red-brick country house and manicured gardens at Blickling Estate" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="true">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">10–15 min drive</span>
+                <span class="tag tag--dog">Dog-Friendly</span>
               </div>
-              <h3 class="card__title">Village Gastropubs</h3>
-              <p class="card__text">Reserve a table in Wiveton, Gunthorpe, Briston, or Morston for local seafood and seasonal menus.</p>
+              <div class="card__content">
+                <h3 class="card__title">Village Gastropubs</h3>
+                <p class="card__text">Reserve a table in Wiveton, Gunthorpe, Briston, or Morston for local seafood and seasonal menus.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Wiveton Bell, North Norfolk" data-place-query="The Wiveton Bell, Blakeney Road, Wiveton NR25 7TL" data-place-coords="52.9445,1.0332">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-gastropubs.jpg" alt="Traditional North Norfolk flint village gastropub with outdoor seafood lunch table" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="card">
-            <div class="card__body">
+          <article class="card card--explore" data-explore-card data-dog-friendly="false">
+            <div class="card__body card--explore__body">
               <div class="card__meta">
                 <span class="tag">25 min drive</span>
               </div>
-              <h3 class="card__title">Burnham Market</h3>
-              <p class="card__text">Elegant Georgian village green lined with independent boutiques, wine merchants, and fine dining.</p>
+              <div class="card__content">
+                <h3 class="card__title">Burnham Market</h3>
+                <p class="card__text">Elegant Georgian village green lined with independent boutiques, wine merchants, and fine dining.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Burnham Market" data-place-query="Market Place, Burnham Market, King's Lynn PE31 8HE" data-place-coords="52.9467,0.7254">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/holt-town.jpg" alt="Georgian village streets and independent boutiques in North Norfolk" loading="lazy" decoding="async">
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <aside class="editorial-callout" aria-label="Bringing your dogs to North Norfolk">
-          <div class="editorial-callout__grid">
-            <div>
-              <span class="eyebrow">Four-Legged Guests</span>
-              <h3 class="editorial-callout__title">Bringing Your Dogs to North Norfolk</h3>
+    <!-- Section 4: Activities -->
+    <section class="section section--sage" id="activities" data-explore-section>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Memorable Days Out</span>
+          <h2>Activities</h2>
+          <hr class="divider-line">
+          <p class="lead">Hands-on coastal adventures and iconic Norfolk experiences for groups, families, and explorers of every age.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--2">
+          <article class="card card--explore" data-explore-card data-dog-friendly="false">
+            <div class="card__body card--explore__body">
+              <div class="card__meta">
+                <span class="tag">12 min drive</span>
+              </div>
+              <div class="card__content">
+                <h3 class="card__title">Seal Tours at Blakeney</h3>
+                <p class="card__text">Board a traditional wooden boat from Morston Quay to see England’s largest grey seal colony basking on Blakeney Point.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Morston Quay (Blakeney Seal Tours)" data-place-query="Morston Quay, Quay Lane, Morston, Holt NR25 7BH" data-place-coords="52.9562,0.9866">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div>
-              <p>North Norfolk is wonderfully welcoming to dogs—from immediate morning walks on Spout Hills next door to year-round stretches of Holkham Beach, Wells pinewoods, and dog-friendly village pubs.</p>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-seal-tours.jpg" alt="Traditional wooden boat viewing grey seals resting on a sandbank at Blakeney Point" loading="lazy" decoding="async">
             </div>
-          </div>
-        </aside>
+          </article>
+
+          <article class="card card--explore" data-explore-card data-dog-friendly="true">
+            <div class="card__body card--explore__body">
+              <div class="card__meta">
+                <span class="tag">12–20 min drive</span>
+                <span class="tag tag--dog">Dog-Friendly</span>
+              </div>
+              <div class="card__content">
+                <h3 class="card__title">Crabbing</h3>
+                <p class="card__text">A classic North Norfolk pastime—grab a line and bucket at Blakeney Quay or Wells Harbour as the tide comes in.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Blakeney Quay Crabbing" data-place-query="Blakeney Quay, Blakeney, Norfolk NR25 7NE" data-place-coords="52.9574,1.0169">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-crabbing.jpg" alt="Colourful crabbing buckets and lines along a sunlit timber harbour quay in North Norfolk" loading="lazy" decoding="async">
+            </div>
+          </article>
+
+          <article class="card card--explore" data-explore-card data-dog-friendly="true">
+            <div class="card__body card--explore__body">
+              <div class="card__meta">
+                <span class="tag">40 min drive</span>
+                <span class="tag tag--dog">Dog-Friendly</span>
+              </div>
+              <div class="card__content">
+                <h3 class="card__title">Sandringham Estate Tour</h3>
+                <p class="card__text">Tour the royal country retreat’s historic house and museum, followed by sweeping dog-friendly walks through the royal parkland.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Sandringham Estate" data-place-query="Sandringham Estate, Sandringham, Norfolk PE35 6EN" data-place-coords="52.8297,0.5142">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-sandringham.jpg" alt="Sandringham House red-brick facade framed by formal gardens and parkland trees" loading="lazy" decoding="async">
+            </div>
+          </article>
+
+          <article class="card card--explore" data-explore-card data-dog-friendly="false">
+            <div class="card__body card--explore__body">
+              <div class="card__meta">
+                <span class="tag">12 min drive</span>
+              </div>
+              <div class="card__content">
+                <h3 class="card__title">Muckleburgh Military Collection</h3>
+                <p class="card__text">Explore the UK’s largest privately owned military museum at Weybourne, featuring historic tanks, vehicles, and coastal history.</p>
+              </div>
+              <div class="card__footer">
+                <div class="directions-wrap" data-directions data-place-name="Muckleburgh Military Collection" data-place-query="Muckleburgh Military Collection, Weybourne, Holt NR25 7EG" data-place-coords="52.9463,1.1322">
+                  <button class="btn btn--outline btn--sm directions-btn" type="button" aria-expanded="false" data-directions-toggle>Get Directions</button>
+                  <div class="directions-menu" role="menu" hidden data-directions-menu>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-apple href="#">Apple Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-google href="#">Google Maps</a>
+                    <a class="directions-menu__item" role="menuitem" target="_blank" rel="noopener noreferrer" data-directions-waze href="#">Waze</a>
+                    <button class="directions-menu__item" role="menuitem" type="button" data-directions-copy>Copy Address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card--explore__media">
+              <img src="assets/_used_images/explore-muckleburgh.jpg" alt="Historic vintage British military tanks displayed outdoors on green coastal grass at Muckleburgh" loading="lazy" decoding="async">
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -375,11 +723,12 @@
           <p class="site-footer__brand">Blackthorn Lodge</p>
           <p class="site-footer__text">A refined five-bedroom holiday retreat in Georgian Holt, North Norfolk—set directly beside Spout Hills and moments from the coast.</p>
           <span class="dog-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="7.5" cy="9.5" r="1.5"></circle>
-              <circle cx="12" cy="6.5" r="1.5"></circle>
-              <circle cx="16.5" cy="9.5" r="1.5"></circle>
-              <path d="M8.5 17.5c0-2.2 1.6-3.8 3.5-3.8s3.5 1.6 3.5 3.8c0 1.1-.8 1.9-2 1.9h-3c-1.2 0-2-.8-2-1.9Z"></path>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <ellipse cx="5.2" cy="11.2" rx="1.7" ry="2.4" transform="rotate(-22 5.2 11.2)"></ellipse>
+              <ellipse cx="9.4" cy="7.1" rx="1.8" ry="2.6" transform="rotate(-8 9.4 7.1)"></ellipse>
+              <ellipse cx="14.6" cy="7.1" rx="1.8" ry="2.6" transform="rotate(8 14.6 7.1)"></ellipse>
+              <ellipse cx="18.8" cy="11.2" rx="1.7" ry="2.4" transform="rotate(22 18.8 11.2)"></ellipse>
+              <path d="M12 11.4c-2.4 0-5.1 2.6-5.5 5-.3 1.8 1.1 3.1 2.9 2.9 1-.1 1.8-.5 2.6-.5s1.6.4 2.6.5c1.8.2 3.2-1.1 2.9-2.9-.4-2.4-3.1-5-5.5-5z"></path>
             </svg>
             <span>Dog-Friendly Property</span>
           </span>
@@ -393,7 +742,7 @@
             <li><a class="site-footer__link" href="gallery.html">Gallery</a></li>
             <li><a class="site-footer__link" href="explore.html">Explore Norfolk</a></li>
             <li><a class="site-footer__link" href="reviews.html">Guest Reviews</a></li>
-            <li><a class="site-footer__link" href="faq.html">FAQ</a></li>
+            <li><a class="site-footer__link" href="faq.html">FAQs &amp; Contact Us</a></li>
           </ul>
         </div>
 

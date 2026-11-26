@@ -7,6 +7,55 @@
   "use strict";
 
   /* ------------------------------------------------------------------------
+     0. Modal Scroll Lock Helper (prevents page scroll / jump when open)
+     ------------------------------------------------------------------------ */
+  let modalLockCount = 0;
+  let lastTriggerBeforeModal = null;
+
+  const lockPageScroll = () => {
+    if (modalLockCount === 0) {
+      lastTriggerBeforeModal = document.activeElement;
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+      document.documentElement.classList.add("modal-open");
+      document.body.classList.add("modal-open");
+    }
+    modalLockCount += 1;
+  };
+
+  const unlockPageScroll = () => {
+    modalLockCount = Math.max(0, modalLockCount - 1);
+    if (modalLockCount === 0) {
+      document.documentElement.classList.remove("modal-open");
+      document.body.classList.remove("modal-open");
+      document.body.style.paddingRight = "";
+      if (lastTriggerBeforeModal && typeof lastTriggerBeforeModal.focus === "function") {
+        try {
+          lastTriggerBeforeModal.focus({ preventScroll: true });
+        } catch (_) {
+          // Ignore focus errors if element was detached
+        }
+      }
+      lastTriggerBeforeModal = null;
+    }
+  };
+
+  const openModalDialog = (dialog) => {
+    if (!dialog || typeof dialog.showModal !== "function" || dialog.open) {
+      return;
+    }
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    lockPageScroll();
+    dialog.showModal();
+    if (window.scrollX !== scrollX || window.scrollY !== scrollY) {
+      window.scrollTo(scrollX, scrollY);
+    }
+  };
+
+  /* ------------------------------------------------------------------------
      1. Sticky Header Scroll State
      ------------------------------------------------------------------------ */
   const header = document.querySelector("[data-header]");
@@ -227,8 +276,10 @@
      ------------------------------------------------------------------------ */
   const gallerySection = document.querySelector("[data-gallery]");
   if (gallerySection) {
+    const galleryGrid = gallerySection.querySelector(".gallery-grid");
     const filterButtons = Array.from(gallerySection.querySelectorAll("[data-filter]"));
     const items = Array.from(gallerySection.querySelectorAll(".gallery-item"));
+    const originalOrder = items.slice();
     const lightbox = document.querySelector("[data-lightbox]");
     const lightboxStage = lightbox ? lightbox.querySelector("[data-lightbox-stage]") : null;
     const lightboxImg = lightbox ? lightbox.querySelector("[data-lightbox-img]") : null;
@@ -243,12 +294,35 @@
     let activeLightboxIndex = 0;
     let activeRoomView = 0; // 0 = Bedroom, 1 = Ensuite
 
-    const getVisibleItems = () => items.filter((item) => !item.hidden);
+    const getVisibleItems = () => {
+      const currentItems = galleryGrid
+        ? Array.from(galleryGrid.querySelectorAll(".gallery-item"))
+        : items;
+      return currentItems.filter((item) => !item.hidden);
+    };
 
     const applyFilter = (filterValue) => {
       filterButtons.forEach((other) => {
         other.setAttribute("aria-pressed", String(other.getAttribute("data-filter") === filterValue));
       });
+
+      if (galleryGrid) {
+        if (filterValue === "floor-2") {
+          const ordered = originalOrder.slice().sort((a, b) => {
+            const aCats = (a.getAttribute("data-categories") || "").split(/\s+/);
+            const bCats = (b.getAttribute("data-categories") || "").split(/\s+/);
+            const aRank = aCats.includes("terrace") ? 1 : 0;
+            const bRank = bCats.includes("terrace") ? 1 : 0;
+            if (aRank !== bRank) {
+              return aRank - bRank;
+            }
+            return originalOrder.indexOf(a) - originalOrder.indexOf(b);
+          });
+          ordered.forEach((item) => galleryGrid.appendChild(item));
+        } else {
+          originalOrder.forEach((item) => galleryGrid.appendChild(item));
+        }
+      }
 
       items.forEach((item) => {
         const raw = item.getAttribute("data-categories") || item.getAttribute("data-category") || "";
@@ -335,13 +409,18 @@
             const visible = getVisibleItems();
             const idx = visible.indexOf(item);
             renderLightboxItem(visible, idx >= 0 ? idx : 0, 0);
-            lightbox.showModal();
+            openModalDialog(lightbox);
           });
         }
       });
 
+      lightbox.addEventListener("close", unlockPageScroll);
+
       if (lightboxStage) {
         lightboxStage.addEventListener("click", (event) => {
+          if (event.target.closest("[data-lightbox-prev], [data-lightbox-next]")) {
+            return;
+          }
           const visible = getVisibleItems();
           const currentItem = visible[activeLightboxIndex];
           if (!currentItem || !currentItem.getAttribute("data-ensuite-src")) {
@@ -405,7 +484,7 @@
           const idx = visible.indexOf(targetItem);
           renderLightboxItem(visible, idx >= 0 ? idx : 0, requestedView);
           if (!lightbox.open) {
-            lightbox.showModal();
+            openModalDialog(lightbox);
           }
         }
       };
@@ -463,9 +542,11 @@
         if (legalBody) {
           legalBody.innerHTML = entry.paragraphs.map((text) => `<p>${text}</p>`).join("");
         }
-        legalDialog.showModal();
+        openModalDialog(legalDialog);
       });
     });
+
+    legalDialog.addEventListener("close", unlockPageScroll);
 
     if (legalClose) {
       legalClose.addEventListener("click", () => legalDialog.close());
@@ -597,8 +678,10 @@
         ? "View in Gallery \u2192"
         : "Browse Full Gallery \u2192";
 
-      previewDialog.showModal();
+      openModalDialog(previewDialog);
     };
+
+    previewDialog.addEventListener("close", unlockPageScroll);
 
     previewImages.forEach((img) => {
       const container = img.closest(".framed-media__frame, .editorial-card__media") || img.parentElement;
@@ -633,6 +716,155 @@
     previewDialog.addEventListener("click", (event) => {
       if (event.target === previewDialog) {
         previewDialog.close();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Explore Norfolk — Dog-Friendly Filter & Universal Directions Popover
+     ------------------------------------------------------------------------ */
+  const explorePage = document.querySelector("[data-explore-page]");
+  if (explorePage) {
+    const dogFilterInput = explorePage.querySelector("[data-dog-filter]");
+    const dogFilterStatus = explorePage.querySelector("[data-dog-filter-status]");
+    const exploreSections = Array.from(explorePage.querySelectorAll("[data-explore-section]"));
+    const exploreCards = Array.from(explorePage.querySelectorAll("[data-explore-card]"));
+
+    if (dogFilterInput) {
+      const applyDogFilter = () => {
+        const onlyDogFriendly = dogFilterInput.checked;
+        let visibleCount = 0;
+
+        exploreCards.forEach((card) => {
+          const isDogFriendly = card.getAttribute("data-dog-friendly") === "true";
+          const shouldHide = onlyDogFriendly && !isDogFriendly;
+          card.hidden = shouldHide;
+          if (!shouldHide) {
+            visibleCount += 1;
+          }
+        });
+
+        exploreSections.forEach((section) => {
+          const sectionCards = Array.from(section.querySelectorAll("[data-explore-card]"));
+          const hasVisible = sectionCards.some((card) => !card.hidden);
+          section.hidden = !hasVisible;
+        });
+
+        if (dogFilterStatus) {
+          if (onlyDogFriendly) {
+            dogFilterStatus.textContent = `Showing ${visibleCount} dog-friendly places and activities.`;
+            dogFilterStatus.hidden = false;
+          } else {
+            dogFilterStatus.textContent = "";
+            dogFilterStatus.hidden = true;
+          }
+        }
+      };
+
+      dogFilterInput.addEventListener("change", applyDogFilter);
+      applyDogFilter();
+    }
+
+    const directionWraps = Array.from(explorePage.querySelectorAll("[data-directions]"));
+
+    const closeAllDirectionMenus = (exceptWrap = null) => {
+      directionWraps.forEach((wrap) => {
+        if (wrap === exceptWrap) {
+          return;
+        }
+        const toggle = wrap.querySelector("[data-directions-toggle]");
+        const menu = wrap.querySelector("[data-directions-menu]");
+        const card = wrap.closest(".card--explore");
+        if (menu) {
+          menu.hidden = true;
+        }
+        if (toggle) {
+          toggle.setAttribute("aria-expanded", "false");
+        }
+        if (card) {
+          card.classList.remove("is-menu-open");
+        }
+      });
+    };
+
+    directionWraps.forEach((wrap) => {
+      const query = wrap.getAttribute("data-place-query") || wrap.getAttribute("data-place-name") || "Holt, Norfolk";
+      const coords = wrap.getAttribute("data-place-coords") || "";
+      const encodedQuery = encodeURIComponent(query);
+
+      const appleLink = wrap.querySelector("[data-directions-apple]");
+      const googleLink = wrap.querySelector("[data-directions-google]");
+      const wazeLink = wrap.querySelector("[data-directions-waze]");
+      const copyBtn = wrap.querySelector("[data-directions-copy]");
+      const toggleBtn = wrap.querySelector("[data-directions-toggle]");
+      const menu = wrap.querySelector("[data-directions-menu]");
+
+      if (appleLink) {
+        appleLink.href = coords
+          ? `https://maps.apple.com/?q=${encodedQuery}&ll=${encodeURIComponent(coords)}`
+          : `https://maps.apple.com/?q=${encodedQuery}`;
+      }
+      if (googleLink) {
+        googleLink.href = `https://www.google.com/maps/search/?api=1&query=${encodedQuery}`;
+      }
+      if (wazeLink) {
+        wazeLink.href = coords
+          ? `https://waze.com/ul?ll=${encodeURIComponent(coords)}&navigate=yes`
+          : `https://waze.com/ul?q=${encodedQuery}&navigate=yes`;
+      }
+
+      if (toggleBtn && menu) {
+        toggleBtn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const willOpen = menu.hidden;
+          closeAllDirectionMenus(wrap);
+          menu.hidden = !willOpen;
+          toggleBtn.setAttribute("aria-expanded", String(willOpen));
+          const card = wrap.closest(".card--explore");
+          if (card) {
+            card.classList.toggle("is-menu-open", willOpen);
+          }
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const onCopied = () => {
+            const original = copyBtn.textContent;
+            copyBtn.textContent = "Address Copied \u2713";
+            setTimeout(() => {
+              copyBtn.textContent = original;
+            }, 1800);
+          };
+
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(query).then(onCopied).catch(() => {});
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = query;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+              document.execCommand("copy");
+              onCopied();
+            } catch (_) {
+              // Ignore copy failure on restricted contexts
+            }
+            document.body.removeChild(temp);
+          }
+        });
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("[data-directions]")) {
+        closeAllDirectionMenus();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeAllDirectionMenus();
       }
     });
   }
