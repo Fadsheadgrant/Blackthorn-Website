@@ -1,0 +1,6 @@
+# Full-resolution image archive and raw backups (not needed for GitHub / deployment)
+_images/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
